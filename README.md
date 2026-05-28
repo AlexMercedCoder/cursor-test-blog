@@ -23,17 +23,20 @@ Open [http://localhost:4321](http://localhost:4321).
 
 ## Configuration
 
-1. Set your deployment URL in `astro.config.mjs`:
-
-```js
-export default defineConfig({
-  site: 'https://your-domain.com',
-  // ...
-});
-```
-
+1. Set your production URL at **build time** with the `ASTRO_SITE` environment variable (canonical URLs, sitemap, Open Graph). Example for Netlify: add `ASTRO_SITE=https://your-site.netlify.app` under Site settings → Environment variables.
 2. Update `src/config/site.ts` (site name, description, Twitter handle).
-3. Update `Sitemap:` in `public/robots.txt` to match your `site` URL.
+3. Update `Sitemap:` in `public/robots.txt` to match your live URL.
+
+### Base path (important for CSS and assets)
+
+Asset URLs (CSS, JS, images) depend on Astro’s `base` setting:
+
+| Host | `ASTRO_BASE` | Notes |
+|------|--------------|--------|
+| Netlify, Vercel, Cloudflare (site at domain root) | *(unset — defaults to `/`)* | Works out of the box |
+| GitHub Pages **project** site (`user.github.io/repo/`) | `/your-repo/` | Set in CI (this repo’s workflow uses `/cursor-test-blog/`) |
+
+If `ASTRO_BASE` does not match where the site is actually served, styles and scripts will 404 and the page will look unstyled.
 
 ## Writing posts
 
@@ -71,7 +74,17 @@ Deploy the `dist/` folder to Netlify, Vercel, GitHub Pages, Cloudflare Pages, et
 
 ### GitHub Pages
 
-If using a project subpath, set `site` to `https://<user>.github.io/<repo>/` and add `base: '/<repo>/'` in `astro.config.mjs`.
+For a project site at `https://<user>.github.io/<repo>/`, build with:
+
+```bash
+ASTRO_BASE=/<repo>/ ASTRO_SITE=https://<user>.github.io npm run build
+```
+
+The included GitHub Actions workflow sets these for `cursor-test-blog`.
+
+### Netlify
+
+Connect the repo and deploy — no `ASTRO_BASE` needed. Set `ASTRO_SITE` to your Netlify URL (or custom domain) so SEO metadata is correct.
 
 ## Project structure
 

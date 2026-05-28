@@ -21,5 +21,6 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://alexmercedcoder.github.io/cursor-test-blog/sitemap-index.xml
+# Update this URL to your live site + /sitemap-index.xml
+Sitemap: https://alexmercedcoder.github.io/sitemap-index.xml
 

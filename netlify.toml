@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Set ASTRO_SITE in the Netlify UI to your site URL (e.g. https://your-site.netlify.app)
+# so canonical URLs, sitemap, and Open Graph tags use the correct domain.
+# Do not set ASTRO_BASE unless the site is served from a subpath.
