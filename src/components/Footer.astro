@@ -1,0 +1,65 @@
+---
+import { SITE } from '../config/site';
+import { withBase } from '../utils/withBase';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer section--ghost">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <p class="heading">{SITE.name}</p>
+      <p class="footer__tagline">{SITE.description}</p>
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer">
+      <a href={withBase('/blog/')}>Blog</a>
+      <a href={withBase('/about/')}>About</a>
+      <a href={withBase('/sitemap-index.xml')}>Sitemap</a>
+      <a href={withBase('/llms.txt')}>llms.txt</a>
+      <a href={withBase('/robots.txt')}>robots.txt</a>
+    </nav>
+
+    <p class="caption footer__copy">
+      © {year} {SITE.name}. Built with <a href="https://astro.build">Astro</a>.
+      Design inspired by <a href="https://styles.refero.design/style/045e9f2b-91d3-44cc-bc99-1ce5f3fd4ed6">Navigate</a>.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--spacing-66);
+  }
+
+  .footer__inner {
+    display: grid;
+    gap: var(--spacing-36);
+  }
+
+  .footer__tagline {
+    margin-top: 0.75rem;
+    max-width: 40ch;
+    font-size: var(--text-body);
+    line-height: 1.4;
+  }
+
+  .footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-27);
+    font-weight: 500;
+  }
+
+  .footer__nav a {
+    border-bottom: 1.5px solid var(--color-midnight-abyss);
+    padding-bottom: 2px;
+  }
+
+  .footer__nav a:hover {
+    border-bottom-color: var(--color-lime-squeeze);
+  }
+
+  .footer__copy a {
+    border-bottom: 1.5px solid var(--color-lime-squeeze);
+  }
+</style>

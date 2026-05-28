@@ -1,0 +1,103 @@
+---
+import { NAV_LINKS, SITE } from '../config/site';
+import { withBase } from '../utils/withBase';
+
+const currentPath = Astro.url.pathname;
+const base = import.meta.env.BASE_URL;
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a href={withBase('/')} class="header__logo" aria-label={`${SITE.name} home`}>
+      <span class="header__logo-mark" aria-hidden="true">◆</span>
+      <span class="header__logo-text">{SITE.name}</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Main navigation">
+      <ul class="header__list">
+        {NAV_LINKS.map(({ href, label }) => {
+          const linkHref = withBase(href);
+          const normalizedHref = href === '/' ? base : withBase(href);
+          const isActive =
+            currentPath === normalizedHref ||
+            (href !== '/' && currentPath.startsWith(normalizedHref.replace(/\/$/, '')));
+          return (
+          <li>
+            <a
+              href={linkHref}
+              class:list={['header__link', { 'header__link--active': isActive }]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <a href={withBase('/blog/')} class="btn btn--primary header__cta">Read the blog</a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-midnight-abyss);
+    border-bottom: 1.5px solid rgba(253, 249, 240, 0.08);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--element-gap);
+    padding-block: var(--spacing-18);
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: var(--text-subheading);
+    letter-spacing: -0.02em;
+  }
+
+  .header__logo-mark {
+    color: var(--color-lime-squeeze);
+    font-size: 1.25rem;
+  }
+
+  .header__list {
+    display: flex;
+    gap: var(--spacing-27);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header__link {
+    font-weight: 500;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.15s ease;
+  }
+
+  .header__link:hover,
+  .header__link--active {
+    border-bottom-color: var(--color-lime-squeeze);
+  }
+
+  .header__cta {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .header__nav {
+      display: none;
+    }
+  }
+</style>
