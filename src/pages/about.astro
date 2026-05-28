@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import { withBase } from '../utils/withBase';
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${SITE.name} — an Astro markdown blog template with Navigate-inspired design and full SEO.`}
+  canonical={import.meta.env.SITE ? new URL(`${import.meta.env.BASE_URL}about/`, import.meta.env.SITE).href : undefined}
+>
+  <section class="about section section--ghost">
+    <div class="container about__inner">
+      <h1 class="display about__title">About</h1>
+      <div class="prose about__prose">
+        <p>
+          <strong>{SITE.name}</strong> is a starter template for publishing with
+          <a href="https://astro.build">Astro</a> and markdown content collections. The visual language follows the
+          <a href="https://styles.refero.design/style/045e9f2b-91d3-44cc-bc99-1ce5f3fd4ed6">Navigate</a> design system:
+          midnight canvas, ghost-white panels, lime-squeeze CTAs, and playful accent cards.
+        </p>
+        <h2>What's included</h2>
+        <ul>
+          <li>Markdown blog posts in <code>src/content/blog/</code></li>
+          <li>Automatic <code>sitemap-index.xml</code> via <code>@astrojs/sitemap</code></li>
+          <li><code>public/robots.txt</code> and dynamic <code>/llms.txt</code></li>
+          <li>Open Graph, Twitter cards, JSON-LD, and canonical URLs on every page</li>
+        </ul>
+        <h2>Customize</h2>
+        <p>
+          Set your production URL in <code>astro.config.mjs</code> (<code>site</code> field) and update
+          <code>src/config/site.ts</code> with your blog name and metadata.
+        </p>
+        <p>
+          <a href={withBase('/blog/')} class="btn btn--primary">Read the blog</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-block: var(--spacing-72);
+  }
+
+  .about__inner {
+    max-width: 48rem;
+  }
+
+  .about__title {
+    margin-bottom: var(--spacing-36);
+    color: var(--color-midnight-abyss);
+  }
+
+  .about__prose .btn {
+    margin-top: var(--spacing-27);
+  }
+</style>

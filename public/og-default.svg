@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#141414"/>
+  <circle cx="200" cy="120" r="80" fill="#7a78ff" opacity="0.6"/>
+  <circle cx="1000" cy="500" r="100" fill="#00a652" opacity="0.5"/>
+  <text x="80" y="340" font-family="system-ui,sans-serif" font-size="96" font-weight="900" fill="#fdf9f0" letter-spacing="-2">Navigate Blog</text>
+  <text x="80" y="420" font-family="system-ui,sans-serif" font-size="32" fill="#c7ff69">Astro · Markdown · SEO</text>
+</svg>

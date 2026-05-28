@@ -1,0 +1,83 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../utils/withBase';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  accent?: string;
+}
+
+const { post, accent = post.data.accent ?? 'amethyst' } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class={`post-card card card--${accent}`}>
+  <time class="caption post-card__date" datetime={pubDate.toISOString()}>
+    {formattedDate}
+  </time>
+  <h2 class="heading post-card__title">
+    <a href={withBase(`/blog/${post.id}/`)}>{title}</a>
+  </h2>
+  <p class="post-card__desc">{description}</p>
+  {tags.length > 0 && (
+    <ul class="post-card__tags">
+      {tags.map((tag) => (
+        <li><span class="tag">{tag}</span></li>
+      ))}
+    </ul>
+  )}
+  <a href={withBase(`/blog/${post.id}/`)} class="post-card__link caption">
+    Read article →
+  </a>
+</article>
+
+<style>
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--element-gap);
+    min-height: 100%;
+    padding: var(--spacing-36);
+    transition: transform 0.2s ease;
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .post-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .post-card {
+    position: relative;
+  }
+
+  .post-card__desc {
+    flex: 1;
+    font-size: var(--text-body);
+    line-height: 1.4;
+    opacity: 0.9;
+  }
+
+  .post-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .post-card__link {
+    margin-top: auto;
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const accents = ['amethyst', 'emerald', 'lavender', 'skybound', 'sunset', 'golden'] as const;
+---
+
+<BaseLayout
+  title="Blog"
+  description="Articles and notes from the Navigate Blog — built with Astro content collections."
+  canonical={import.meta.env.SITE ? new URL(`${import.meta.env.BASE_URL}blog/`, import.meta.env.SITE).href : undefined}
+>
+  <section class="blog-index section">
+    <div class="container">
+      <header class="blog-index__header">
+        <p class="caption blog-index__eyebrow">All posts</p>
+        <h1 class="display blog-index__title">The blog</h1>
+        <p class="subheading blog-index__desc">
+          {posts.length} {posts.length === 1 ? 'article' : 'articles'} — markdown in, static HTML out.
+        </p>
+      </header>
+
+      {posts.length === 0 ? (
+        <p class="blog-index__empty">No posts yet. Add markdown files to <code>src/content/blog/</code>.</p>
+      ) : (
+        <div class="post-grid">
+          {posts.map((post, i) => (
+            <PostCard post={post} accent={post.data.accent ?? accents[i % accents.length]} />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-index {
+    padding-block: var(--spacing-72);
+  }
+
+  .blog-index__header {
+    margin-bottom: var(--spacing-66);
+    max-width: 40rem;
+  }
+
+  .blog-index__eyebrow {
+    color: var(--color-lime-squeeze);
+    margin-bottom: var(--spacing-18);
+  }
+
+  .blog-index__title {
+    margin: 0 0 var(--spacing-18);
+  }
+
+  .blog-index__desc {
+    opacity: 0.85;
+  }
+
+  .blog-index__empty {
+    font-size: var(--text-subheading);
+    opacity: 0.8;
+  }
+
+  .blog-index__empty code {
+    color: var(--color-lime-squeeze);
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-27);
+  }
+</style>
